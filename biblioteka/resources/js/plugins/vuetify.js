@@ -14,9 +14,13 @@ export const vuetify = createVuetify({
       customTheme: {
         dark: false,
         colors: {
-          primary: '#003D3A', 
-          secondary: '#FDFBED', 
+          primary: '#003D3A',
+          secondary: '#FDFBED',
           background: '#FDFBED',
+          success: '#2e7d32',
+          error: '#c62828',
+          warning: '#b76e00',
+          info: '#1976d2',
         }
       }
     }

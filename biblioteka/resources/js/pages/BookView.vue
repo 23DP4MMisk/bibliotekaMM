@@ -231,6 +231,16 @@
                         {{ notifications.add.message }}
                       </v-alert>
                     </div>
+                    <v-btn
+                      color="info"
+                      class="action-btn"
+                      @click="$router.push(`/read/${book.isbn}`)"
+                      rounded
+                      x-large
+                      depressed
+                    >
+                      <span class="button-text-white">Lasīt tiešsaistē</span>
+                    </v-btn>
                     </div>
                  </template>
                 </div>
@@ -807,9 +817,9 @@ export default {
 
     getStatusIconColor(status) {
       const colors = {
-        'lasu': '#1976d2',
-        'izlasiju': '#2e7d32',
-        'vel nelasiju': '#b76e00'
+        'lasu': 'info',
+        'izlasiju': 'success',
+        'vel nelasiju': 'warning'
       };
       return colors[status] || '#003D3A';
     },

@@ -251,18 +251,6 @@
   border-radius: 4px;
 }
 
-.v-alert--success {
-  background-color: #e8f5e8 !important;
-  color: #2e7d32 !important;
-  border-left: 4px solid #2e7d32 !important;
-}
-
-.v-alert--error {
-  background-color: #ffebee !important;
-  color: #c62828 !important;
-  border-left: 4px solid #c62828 !important;
-}
-
 .book-library-status {
   margin: 20px 0;
 }
@@ -273,20 +261,14 @@
 
 .status-alert.v-alert--info {
   background-color: #e3f2fd !important;
-  color: #1976d2 !important;
-  border-left: 4px solid #1976d2 !important;
-}
-
-.status-alert.v-alert--success {
-  background-color: #e8f5e8 !important;
-  color: #2e7d32 !important;
-  border-left: 4px solid #2e7d32 !important;
+  color: rgb(var(--v-theme-info)) !important;
+  border-left: 4px solid rgb(var(--v-theme-info)) !important;
 }
 
 .status-alert.v-alert--warning {
   background-color: #fff3e0 !important;
-  color: #b76e00 !important;
-  border-left: 4px solid #b76e00 !important;
+  color: rgb(var(--v-theme-warning)) !important;
+  border-left: 4px solid rgb(var(--v-theme-warning)) !important;
 }
 
 .status-alert.not-in-library {
@@ -296,17 +278,17 @@
 }
 
 .status-text-lasu {
-  color: #1976d2;
+  color: rgb(var(--v-theme-info));
   font-weight: 600;
 }
 
 .status-text-izlasiju {
-  color: #2e7d32;
+  color: rgb(var(--v-theme-success));
   font-weight: 600;
 }
 
 .status-text-vel\ nelasiju {
-  color: #b76e00;
+  color: rgb(var(--v-theme-warning));
   font-weight: 600;
 }
 

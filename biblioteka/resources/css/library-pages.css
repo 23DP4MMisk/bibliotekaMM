@@ -471,17 +471,17 @@
 
 .status-lasu {
   background-color: #e3f2fd;
-  color: #1976d2;
+  color: rgb(var(--v-theme-info));
 }
 
 .status-izlasiju {
   background-color: #e8f5e8;
-  color: #2e7d32;
+  color: rgb(var(--v-theme-success));
 }
 
 .status-vel\ nelasiju {
   background-color: #fff3e0;
-  color: #b76e00;
+  color: rgb(var(--v-theme-warning));
 }
 
 .user-book-actions {
@@ -522,14 +522,14 @@
 
 .v-alert--success {
   background-color: #e8f5e8 !important;
-  color: #2e7d32 !important;
-  border-left: 4px solid #2e7d32 !important;
+  color: rgb(var(--v-theme-success)) !important;
+  border-left: 4px solid rgb(var(--v-theme-success)) !important;
 }
 
 .v-alert--error {
   background-color: #ffebee !important;
-  color: #c62828 !important;
-  border-left: 4px solid #c62828 !important;
+  color: rgb(var(--v-theme-error)) !important;
+  border-left: 4px solid rgb(var(--v-theme-error)) !important;
 }
 
 .user-book-pdf-id {

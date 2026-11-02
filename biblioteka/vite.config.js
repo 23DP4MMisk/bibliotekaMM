@@ -23,6 +23,9 @@ export default defineConfig({
                 changeOrigin: true,
                 secure: false,
             }
-        }
+        },
+    optimizeDeps: {
+        include: ['pdfjs-dist/build/pdf.worker.min.mjs']
+    }
     
 });

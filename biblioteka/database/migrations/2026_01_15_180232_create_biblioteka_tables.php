@@ -150,5 +150,6 @@ return new class extends Migration
         Schema::dropIfExists('Lietotajs');
         Schema::dropIfExists('Nodala');
         Schema::dropIfExists('ai_summaries');
+        
     }
 };

@@ -62,7 +62,13 @@ const routes = [
         path: '/admin/statistics',
         name: 'AdminStatistics',
        component: AdminStatistics
-    }
+    },
+    {
+      path: '/read/:isbn',
+      name: 'ReaderView',
+      component: () => import('../pages/ReaderView.vue'),
+      meta: { requiresAuth: true }
+    },
 
 ];
 

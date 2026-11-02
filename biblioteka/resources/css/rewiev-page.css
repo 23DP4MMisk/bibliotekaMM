@@ -111,8 +111,8 @@
 
 .existing-review-alert {
   background-color: #e3f2fd !important;
-  color: #1976d2 !important;
-  border-left: 4px solid #1976d2 !important;
+  color: rgb(var(--v-theme-info)) !important;
+  border-left: 4px solid rgb(var(--v-theme-info)) !important;
   margin-bottom: 20px;
 }
 

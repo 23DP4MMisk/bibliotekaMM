@@ -592,7 +592,7 @@
             <v-col cols="12" sm="6" md="3">
               <v-card class="stat-card" flat>
                 <v-card-text class="text-center py-8">
-                  <v-icon size="48" color="#2e7d32" class="mb-3">mdi-download</v-icon>
+                  <v-icon size="48" color="success" class="mb-3">mdi-download</v-icon>
                   <div class="stat-value">{{ totalDownloads }}</div>
                   <div class="stat-label">Kopējās lejupielādes</div>
                 </v-card-text>
@@ -610,7 +610,7 @@
             <v-col cols="12" sm="6" md="3">
               <v-card class="stat-card" flat>
                 <v-card-text class="text-center py-8">
-                  <v-icon size="48" color="#c62828" class="mb-3">mdi-chart-line</v-icon>
+                  <v-icon size="48" color="error" class="mb-3">mdi-chart-line</v-icon>
                   <div class="stat-value">{{ averageViews }}</div>
                   <div class="stat-label">Vidējie skatījumi</div>
                 </v-card-text>
@@ -646,7 +646,7 @@
                       </v-chip>
                     </td>
                     <td class="cell-center">
-                      <v-chip small color="#2E7D32" text-color="white" class="stat-chip">
+                      <v-chip small color="success" text-color="white" class="stat-chip">
                         <v-icon left x-small>mdi-download</v-icon>
                         {{ book.downloads || 0 }}
                       </v-chip>

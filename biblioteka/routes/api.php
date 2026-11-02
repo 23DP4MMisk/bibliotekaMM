@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\UserBookController;
 use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\Api\ChatController;
+use App\Http\Controllers\Api\ReadingController;
 use Illuminate\Http\Request;
 
 Route::post('/register', [AuthController::class, 'register']); 
@@ -241,3 +242,5 @@ Route::middleware(['throttle:5,1'])->group(function () {
 });
 
 Route::get('/books/{isbn}/reviews/summary', [ChatController::class, 'summarizeReviews']);
+Route::post('/reading-progress', [ReadingController::class, 'saveProgress']);
+Route::get('/reading-progress/{isbn}', [ReadingController::class, 'getProgress']);

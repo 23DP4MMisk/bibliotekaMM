@@ -438,8 +438,6 @@
 
 
 .v-btn[color="error"] {
-  background-color: #c62828 !important;
-  color: white !important;
   box-shadow: 0 4px 8px rgba(198, 40, 40, 0.2);
 }
 
@@ -449,8 +447,6 @@
 }
 
 .v-btn[color="success"] {
-  background-color: #2e7d32 !important;
-  color: white !important;
   box-shadow: 0 4px 8px rgba(46, 125, 50, 0.2);
 }
 
@@ -468,19 +464,6 @@
   font-size: 0.9rem;
   border-radius: 4px;
 }
-
-.v-alert--success {
-  background-color: #e8f5e8 !important;
-  color: #2e7d32 !important;
-  border-left: 4px solid #2e7d32 !important;
-}
-
-.v-alert--error {
-  background-color: #ffebee !important;
-  color: #c62828 !important;
-  border-left: 4px solid #c62828 !important;
-}
-
 
 .v-list-item {
   min-height: 60px !important;
@@ -751,7 +734,7 @@
 }
 
 .genre-edit-icon {
-  color: #1976d2;
+  color: rgb(var(--v-theme-info));
 }
 
 .genre-edit-icon:hover {
@@ -760,7 +743,7 @@
 }
 
 .genre-delete-icon {
-  color: #c62828;
+  color: rgb(var(--v-theme-error));
 }
 
 .genre-delete-icon:hover {

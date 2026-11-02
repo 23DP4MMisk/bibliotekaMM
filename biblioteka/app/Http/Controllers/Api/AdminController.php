@@ -658,16 +658,15 @@ class AdminController extends Controller
     }
 
         
-    public function getChartsData(Request $request)
+        public function getChartsData(Request $request)
     {
         if (!$this->checkAdmin($request)) {
             return response()->json(['success' => false, 'message' => 'Piekļuve liegta'], 403);
         }
 
-       
         $days = $request->input('days', 30);
 
-       
+        
         $downloadsLastXDays = \DB::table('Lejupielade')
             ->select(\DB::raw('DATE(Datums) as date'), \DB::raw('count(*) as count'))
             ->where('Datums', '>=', now()->subDays($days)->toDateString())
@@ -675,7 +674,7 @@ class AdminController extends Controller
             ->orderBy('date')
             ->get();
 
-       
+        
         $booksByGenre = \DB::table('Gramata')
             ->join('Zanrs', 'Gramata.Zanra_ID', '=', 'Zanrs.Zanra_ID')
             ->select('Zanrs.nosaukums as genre', \DB::raw('count(*) as count'))
@@ -691,12 +690,51 @@ class AdminController extends Controller
             ->orderBy('month')
             ->limit(6)
             ->get();
+        
+        
+        $totalViews = \DB::table('Parskata')->sum('parskatas_skaits');
+        $totalDownloads = \DB::table('Lejupielade')->count();
+        $conversionRate = $totalViews > 0 ? round(($totalDownloads / $totalViews) * 100, 1) : 0;
 
+        
+        $topUsers = \DB::table('LietotajGramatas')
+            ->join('Lietotajs', 'LietotajGramatas.Lietotajs', '=', 'Lietotajs.kodsID')
+            ->select('Lietotajs.lietotaja_vards', 'Lietotajs.epasts', 'Lietotajs.foto', \DB::raw('count(*) as books_count'))
+            ->groupBy('Lietotajs.kodsID', 'Lietotajs.lietotaja_vards', 'Lietotajs.epasts')
+            ->orderByDesc('books_count')
+            ->limit(5)
+            ->get();
+
+        
+        $readingStats = \DB::table('reading_progress')
+            ->join('Gramata', 'reading_progress.book_isbn', '=', 'Gramata.ISBN')
+            ->select(
+                'Gramata.nosaukums',
+                'Gramata.lapu_skaits',
+                \DB::raw('count(*) as total_started'),
+                \DB::raw('sum(case when is_completed = 1 and time_spent_seconds >= ((COALESCE(Gramata.lapu_skaits, 100) / 2) * (CASE WHEN Gramata.Nodala_ID = 1 THEN 60 ELSE 30 END)) then 1 else 0 end) as total_completed'),
+                \DB::raw('avg(current_page) as avg_page_stopped'),
+                \DB::raw('avg(total_pages) as avg_total_pages')
+            )
+            ->groupBy('Gramata.ISBN', 'Gramata.nosaukums', 'Gramata.lapu_skaits', 'Gramata.Nodala_ID')
+            ->get();
+
+        $completionStats = $readingStats->map(function ($item) {
+            $item->completion_rate = $item->total_started > 0 
+                ? round(($item->total_completed / $item->total_started) * 100, 1) 
+                : 0;
+            return $item;
+        })->sortBy('completion_rate')->values();
+
+        
         return response()->json([
             'success' => true,
             'downloads' => $downloadsLastXDays,
             'genres' => $booksByGenre,
-            'users' => $usersByMonth
+            'users' => $usersByMonth,
+            'conversion_rate' => $conversionRate,
+            'top_users' => $topUsers,
+            'completion_stats' => $completionStats
         ]);
     }
 
