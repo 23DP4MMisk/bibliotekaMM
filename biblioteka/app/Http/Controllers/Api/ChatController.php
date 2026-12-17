@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use App\Models\Gramata; 
 use App\Models\Atsauksmes;
-use App\Models\AiSummary;
+use App\Models\AiKopsavilkums;
 
 class ChatController extends Controller
 {
@@ -122,11 +122,11 @@ class ChatController extends Controller
             return response()->json(['summary' => 'Nav pietiekami daudz atsauksmju, lai izveidotu kopsavilkumu.']);
         }
 
-        $cachedSummary = AiSummary::where('gramatas_id', $isbn)->first();
+        $cachedSummary = AiKopsavilkums::where('Gramatas_ID', $isbn)->first();
 
-        
-        if ($cachedSummary && ($currentReviewsCount - $cachedSummary->review_count) < 2) {
-            return response()->json(['summary' => $cachedSummary->summary_text, 'cached' => true]);
+
+        if ($cachedSummary && ($currentReviewsCount - $cachedSummary->atsauksmju_skaits) < 2) {
+            return response()->json(['summary' => $cachedSummary->teksts, 'cached' => true]);
         }
 
         $apiKey = env('GEMINI_API_KEY');
@@ -177,7 +177,7 @@ class ChatController extends Controller
         if (!$isSuccess || !$response || $response->failed()) {
             
             if ($cachedSummary) {
-                return response()->json(['summary' => $cachedSummary->summary_text, 'cached' => true]);
+                return response()->json(['summary' => $cachedSummary->teksts, 'cached' => true]);
             }
             return response()->json(['summary' => 'AI šobrīd ir pārslogots. Lūdzu, mēģiniet vēlāk.'], 503);
         }
@@ -191,11 +191,11 @@ class ChatController extends Controller
         }
 
         
-        AiSummary::updateOrCreate(
-            ['gramatas_id' => $isbn],
+        AiKopsavilkums::updateOrCreate(
+            ['Gramatas_ID' => $isbn],
             [
-                'summary_text' => trim($summaryText),
-                'review_count' => $currentReviewsCount 
+                'teksts' => trim($summaryText),
+                'atsauksmju_skaits' => $currentReviewsCount
             ]
         );
 

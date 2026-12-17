@@ -11,22 +11,22 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('reading_progress', function (Blueprint $table) {
-            $table->id();
-            $table->integer('user_id');
-            $table->integer('book_isbn');
-            
-            $table->integer('current_page')->default(1);
-            $table->integer('total_pages')->default(1);
-            $table->integer('time_spent_seconds')->default(0);
-            $table->boolean('is_completed')->default(false);
-            
+        Schema::create('LasisanasProgress', function (Blueprint $table) {
+            $table->id('LasisanasProgress_ID');
+            $table->integer('Lietotajs');
+            $table->integer('Gramatas');
+
+            $table->integer('pasreizeja_lappuse')->default(1);
+            $table->integer('kopejais_lappusu_skaits')->default(1);
+            $table->integer('pavadits_laiks_sekundes')->default(0);
+            $table->boolean('pabeigts')->default(false);
+
             $table->timestamps();
 
-            
-            $table->foreign('user_id')->references('kodsID')->on('Lietotajs')->onDelete('cascade');
-            $table->foreign('book_isbn')->references('ISBN')->on('Gramata')->onDelete('cascade');
-        
+
+            $table->foreign('Lietotajs')->references('kodsID')->on('Lietotajs')->onDelete('cascade');
+            $table->foreign('Gramatas')->references('ISBN')->on('Gramata')->onDelete('cascade');
+
         });
     }
 
@@ -35,6 +35,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('reading_progress');
+        Schema::dropIfExists('LasisanasProgress');
     }
 };

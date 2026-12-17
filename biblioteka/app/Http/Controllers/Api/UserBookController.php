@@ -222,61 +222,101 @@ class UserBookController extends Controller
      * Kad izmanto: Kad lietotājs vēlas dzēst grāmatu
      */
     public function destroy($id, Request $request)
-   {
+    {
     
     
-    try {
-        $user = $this->getUserFromToken($request);
-        
-        if (!$user) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Nav autentificēts'
-            ], 401);
-        }
-        
-        Log::info('User ID: ' . $user->kodsID);
-        
-        
-        $exists = DB::table('LietotajGramatas')
-            ->where('LietotajGramatas_ID', $id)
-            ->where('Lietotajs', $user->kodsID)
-            ->exists();
+        try {
+            $user = $this->getUserFromToken($request);
             
-        if (!$exists) {
-            Log::warning('Book not found in user library');
+            if (!$user) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Nav autentificēts'
+                ], 401);
+            }
+            
+            Log::info('User ID: ' . $user->kodsID);
+            
+            
+            $exists = DB::table('LietotajGramatas')
+                ->where('LietotajGramatas_ID', $id)
+                ->where('Lietotajs', $user->kodsID)
+                ->exists();
+                
+            if (!$exists) {
+                Log::warning('Book not found in user library');
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Grāmata nav atrasta jūsu bibliotēkā'
+                ], 404);
+            }
+            
+            
+            $deleted = DB::table('LietotajGramatas')
+                ->where('LietotajGramatas_ID', $id)
+                ->where('Lietotajs', $user->kodsID)
+                ->delete();
+            
+            Log::info('Deleted rows: ' . $deleted);
+            
+            if ($deleted) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Grāmata veiksmīgi dzēsta'
+                ]);
+            } else {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Neizdevās dzēst grāmatu'
+                ], 500);
+            }
+            
+        } catch (\Exception $e) {
+            Log::error('Error deleting book: ' . $e->getMessage());
             return response()->json([
                 'success' => false,
-                'message' => 'Grāmata nav atrasta jūsu bibliotēkā'
-            ], 404);
-        }
-        
-        
-        $deleted = DB::table('LietotajGramatas')
-            ->where('LietotajGramatas_ID', $id)
-            ->where('Lietotajs', $user->kodsID)
-            ->delete();
-        
-        Log::info('Deleted rows: ' . $deleted);
-        
-        if ($deleted) {
-            return response()->json([
-                'success' => true,
-                'message' => 'Grāmata veiksmīgi dzēsta'
-            ]);
-        } else {
-            return response()->json([
-                'success' => false,
-                'message' => 'Neizdevās dzēst grāmatu'
+                'message' => 'Grāmatu neizdevās dzēst no bibliotēkas. Mēģiniet vēlreiz.'
             ], 500);
         }
-        
-    } catch (\Exception $e) {
-        Log::error('Error deleting book: ' . $e->getMessage());
-        return response()->json([
-            'success' => false,
-            'message' => 'Grāmatu neizdevās dzēst no bibliotēkas. Mēģiniet vēlreiz.'
-        ], 500);
     }
-  }
+
+        public function getMyAnalytics(Request $request)
+    {
+        
+        $user = $this->getUserFromToken($request);
+        if (!$user) {
+            return response()->json(['error' => 'Lietotājs nav autentificēts'], 401);
+        }
+
+        
+        $readCount = DB::table('LietotajGramatas')
+            ->where('Lietotajs', $user->kodsID)
+            ->where('statuss', 'izlasiju')
+            ->count();
+
+        
+        $totalBooks = DB::table('LietotajGramatas')
+            ->where('Lietotajs', $user->kodsID)
+            ->count();
+
+        
+        $favoriteGenre = DB::table('LietotajGramatas')
+            ->join('Gramata', 'LietotajGramatas.Gramatas', '=', 'Gramata.ISBN')
+            ->join('Zanrs', 'Gramata.Zanra_ID', '=', 'Zanrs.Zanra_ID')
+            ->where('LietotajGramatas.Lietotajs', $user->kodsID)
+            ->select('Zanrs.nosaukums', DB::raw('count(*) as count'))
+            ->groupBy('Zanrs.nosaukums')
+            ->orderByDesc('count') 
+            ->first(); 
+
+        
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'read_count' => $readCount,
+                'total_books' => $totalBooks,
+                'favorite_genre' => $favoriteGenre ? $favoriteGenre->nosaukums : 'Nav datu'
+            ]
+        ]);
+    }
 }

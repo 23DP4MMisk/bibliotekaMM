@@ -186,7 +186,7 @@
 
                  <template v-else>
                    
-                    <div class="action-buttons-row">
+                  <div class="action-buttons-row">
                       <div class="action-alert-wrapper">
                       <v-btn
                         color="#003D3A"

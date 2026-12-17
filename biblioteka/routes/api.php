@@ -130,6 +130,7 @@ Route::get('/user/books', [UserBookController::class, 'index']);
 Route::post('/user/books/add', [UserBookController::class, 'add']);
 Route::put('/user/book/status', [UserBookController::class, 'updateStatus']);
 Route::delete('/user/book/{id}', [UserBookController::class, 'destroy']);
+Route::get('/user/my-analytics', [\App\Http\Controllers\Api\UserBookController::class, 'getMyAnalytics']);
 
 
 

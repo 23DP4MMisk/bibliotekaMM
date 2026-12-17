@@ -287,6 +287,48 @@
                 </v-btn>
               </v-card-text>
             </v-card>
+
+            <v-card class="mb-6 mt-6 rounded-xl" elevation="2" v-if="userStats">
+              
+              <v-card-title class="bg-teal-darken-4 text-white py-3 d-flex align-center">
+                <v-icon left color="white" class="mr-2">mdi-account-star</v-icon>
+                <span class="text-subtitle-1 font-weight-bold">Mans lasīšanas profils</span>
+              </v-card-title>
+              
+              
+              <v-card-text class="pa-6">
+                <v-row class="text-center align-center">
+                  
+                  
+                  <v-col cols="12" sm="4" class="border-sm-right">
+                    <v-icon size="56" color="#003D3A" class="mb-3">mdi-book-check</v-icon>
+                    <div class="text-h3 font-weight-bold" style="color: #003D3A;">
+                      {{ userStats.read_count }}
+                    </div>
+                    <div class="text-subtitle-2 text-grey-darken-1 mt-1">Izlasītas grāmatas</div>
+                  </v-col>
+                  
+                  
+                  <v-col cols="12" sm="4" class="border-sm-right">
+                    <v-icon size="56" color="#c62828" class="mb-3">mdi-heart</v-icon>
+                    <div class="text-h5 font-weight-bold text-capitalize" style="color: #003D3A; line-height: 1.2;">
+                      {{ userStats.favorite_genre }}
+                    </div>
+                    <div class="text-subtitle-2 text-grey-darken-1 mt-1">Mīļākais žanrs</div>
+                  </v-col>
+                  
+                  
+                  <v-col cols="12" sm="4">
+                    <v-icon size="56" color="#1976d2" class="mb-3">mdi-library</v-icon>
+                    <div class="text-h3 font-weight-bold" style="color: #003D3A;">
+                      {{ userStats.total_books }}
+                    </div>
+                    <div class="text-subtitle-2 text-grey-darken-1 mt-1">Bibliotēkā kopā</div>
+                  </v-col>
+                  
+                </v-row>
+              </v-card-text>
+            </v-card>
           </v-col>
         </v-row>
       </v-container>
@@ -445,7 +487,9 @@ export default {
         show: false,
         text: '',
         color: 'success'
-      }
+      },
+
+      userStats: null,
     };
   },
   computed: {
@@ -474,6 +518,8 @@ export default {
       return;
     }
     await this.loadProfile();
+
+    await this.fetchUserAnalytics();
   },
   methods: {
     async checkAuth() {
@@ -505,6 +551,20 @@ export default {
         this.isLoggedIn = false;
       } finally {
         this.authLoading = false;
+      }
+    },
+
+    async fetchUserAnalytics() {
+      try {
+        const response = await fetch('/api/user/my-analytics', {
+          headers: { 'Authorization': 'Bearer ' + this.authToken }
+        });
+        const data = await response.json();
+        if (data.success) {
+          this.userStats = data.data;
+        }
+      } catch (error) {
+        console.error('Kļūda ielādējot analītiku:', error);
       }
     },
 

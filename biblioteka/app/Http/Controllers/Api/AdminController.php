@@ -706,15 +706,15 @@ class AdminController extends Controller
             ->get();
 
         
-        $readingStats = \DB::table('reading_progress')
-            ->join('Gramata', 'reading_progress.book_isbn', '=', 'Gramata.ISBN')
+        $readingStats = \DB::table('LasisanasProgress')
+            ->join('Gramata', 'LasisanasProgress.Gramatas', '=', 'Gramata.ISBN')
             ->select(
                 'Gramata.nosaukums',
                 'Gramata.lapu_skaits',
                 \DB::raw('count(*) as total_started'),
-                \DB::raw('sum(case when is_completed = 1 and time_spent_seconds >= ((COALESCE(Gramata.lapu_skaits, 100) / 2) * (CASE WHEN Gramata.Nodala_ID = 1 THEN 60 ELSE 30 END)) then 1 else 0 end) as total_completed'),
-                \DB::raw('avg(current_page) as avg_page_stopped'),
-                \DB::raw('avg(total_pages) as avg_total_pages')
+                \DB::raw('sum(case when LasisanasProgress.pabeigts = 1 and LasisanasProgress.pavadits_laiks_sekundes >= ((COALESCE(Gramata.lapu_skaits, 100) / 2) * (CASE WHEN Gramata.Nodala_ID = 1 THEN 60 ELSE 30 END)) then 1 else 0 end) as total_completed'),
+                \DB::raw('avg(LasisanasProgress.pasreizeja_lappuse) as avg_page_stopped'),
+                \DB::raw('avg(LasisanasProgress.kopejais_lappusu_skaits) as avg_total_pages')
             )
             ->groupBy('Gramata.ISBN', 'Gramata.nosaukums', 'Gramata.lapu_skaits', 'Gramata.Nodala_ID')
             ->get();

@@ -11,15 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('ai_summaries', function (Blueprint $table) {
-            $table->id();
-             
-            $table->integer('gramatas_id');
-            $table->foreign('gramatas_id')->references('ISBN')->on('Gramata')->onDelete('cascade');
-            
-            
-            $table->text('summary_text')->nullable();
-            $table->integer('review_count')->default(0); 
+        Schema::create('AiKopsavilkumi', function (Blueprint $table) {
+            $table->id('AiKopsavilkums_ID');
+
+            $table->integer('Gramatas_ID');
+            $table->foreign('Gramatas_ID')->references('ISBN')->on('Gramata')->onDelete('cascade');
+
+
+            $table->text('teksts')->nullable();
+            $table->integer('atsauksmju_skaits')->default(0);
             $table->timestamps();
         });
     }
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('ai_summaries');
+        Schema::dropIfExists('AiKopsavilkumi');
     }
 };
